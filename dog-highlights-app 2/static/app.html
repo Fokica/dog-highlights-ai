@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog Highlights AI App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell app-shell">
+    <header class="topbar">
+      <div class="brand">Dog Highlights AI</div>
+      <nav>
+        <a href="/">Landing</a>
+        <a href="/docs/setup.sql">Supabase SQL</a>
+      </nav>
+    </header>
+
+    <main class="app-grid">
+      <section class="card large">
+        <h1>Analyze a dog video</h1>
+        <p class="subtle">Upload an MP4, MOV, or similar video. The app uses real backend processing for duration + scene detection, then adds OpenAI text generation when your keys are configured.</p>
+
+        <form id="upload-form" class="upload-form">
+          <label class="file-drop" for="video-input">
+            <input id="video-input" name="video" type="file" accept="video/*" required />
+            <span id="file-label">Choose a video file</span>
+          </label>
+
+          <label class="field">
+            <span>Highlight prompt</span>
+            <textarea id="prompt-input" name="prompt">Find the funniest, cutest, and most energetic dog moments. Prioritize human interaction and strong emotional reactions.</textarea>
+          </label>
+
+          <div class="actions">
+            <button class="button primary" type="submit">Generate highlights</button>
+            <button class="button ghost" type="button" id="reset-button">Reset</button>
+          </div>
+        </form>
+
+        <div id="status-box" class="status-box">Ready.</div>
+        <div id="video-preview-wrap" class="video-preview-wrap hidden">
+          <video id="video-preview" controls></video>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="card">
+          <h3>Backend status</h3>
+          <div id="health-status" class="mini-list">Checking…</div>
+        </section>
+        <section class="card">
+          <h3>What is real vs mock?</h3>
+          <div class="mini-list">
+            <div><strong>Always real:</strong> upload, duration read, scene timestamp detection</div>
+            <div><strong>Live when configured:</strong> OpenAI captions + Supabase save</div>
+            <div><strong>Fallback:</strong> local mock captions when keys are missing</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <section id="results" class="results hidden">
+      <div class="card large">
+        <div class="result-head">
+          <div>
+            <h2>Analysis result</h2>
+            <div id="meta-line" class="subtle"></div>
+          </div>
+          <div id="mode-badge" class="pill"></div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="highlights">Highlights</button>
+          <button class="tab" data-tab="captions">Captions</button>
+          <button class="tab" data-tab="insights">Insights</button>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel active" id="panel-highlights">
+            <div id="segments-grid" class="grid3"></div>
+          </div>
+          <div class="tab-panel" id="panel-captions">
+            <div class="split">
+              <div class="card inner"><h3>Story</h3><p id="story-text"></p></div>
+              <div class="card inner"><h3>Captions</h3><div id="captions-list" class="mini-list"></div></div>
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-insights">
+            <div class="split">
+              <div class="card inner"><h3>Summary</h3><p id="insight-summary"></p></div>
+              <div class="card inner"><h3>Recommendation</h3><p id="insight-recommendation"></p></div>
+            </div>
+            <div class="card inner bullets-card"><h3>Insights</h3><ul id="insight-bullets"></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
